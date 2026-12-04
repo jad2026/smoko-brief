@@ -183,12 +183,13 @@ def fetch_x(cfg: dict, since: dt.datetime, now: dt.datetime) -> list[dict]:
     start = max(since, now - dt.timedelta(days=6, hours=23)).astimezone(dt.timezone.utc)
     posts: dict[str, dict] = {}
     variant = 0
+    rejected = False
 
     with httpx.Client(headers={"Authorization": f"Bearer {token}"}, timeout=30) as client:
 
         def search(query: str, limit: int, handle: str | None = None) -> None:
-            nonlocal budget, variant
-            if budget < 10:  # max_results cannot go below 10
+            nonlocal budget, variant, rejected
+            if rejected or budget < 10:  # max_results cannot go below 10
                 return
             params = {
                 "query": query,
@@ -213,8 +214,12 @@ def fetch_x(cfg: dict, since: dt.datetime, now: dt.datetime) -> list[dict]:
             except httpx.HTTPError as err:
                 log(f"  ! X: {err}")
                 return
+            if response.status_code in (401, 403):
+                rejected = True
+                log(f"  ! X rejected X_BEARER_TOKEN ({response.status_code}). Skipping X for this episode.")
+                return
             if response.status_code != 200:
-                log(f"  ! X search failed ({response.status_code}): {response.text[:300]}")
+                log(f"  ! X search failed ({response.status_code}): {' '.join(response.text.split())[:300]}")
                 return
 
             body = response.json()
@@ -319,16 +324,24 @@ def source_list(items: list[dict], tz) -> str:
 def write_script(cfg: dict, items: list[dict], now: dt.datetime) -> dict:
     import anthropic
 
-    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    client = anthropic.Anthropic(api_key=key)
     user = f"Today is {now.strftime('%A %d %B %Y')}.\n\nSources:\n\n{source_list(items, now.tzinfo)}"
-    with client.messages.stream(
-        model=cfg["claude"]["model"],
-        max_tokens=32000,  # ceiling only; thinking and the script together use far less
-        system=system_prompt(cfg),
-        messages=[{"role": "user", "content": user}],
-        output_config={"format": {"type": "json_schema", "schema": SCRIPT_SCHEMA}},
-    ) as stream:
-        message = stream.get_final_message()
+    try:
+        with client.messages.stream(
+            model=cfg["claude"]["model"],
+            max_tokens=32000,  # ceiling only; thinking and the script together use far less
+            system=system_prompt(cfg),
+            messages=[{"role": "user", "content": user}],
+            output_config={"format": {"type": "json_schema", "schema": SCRIPT_SCHEMA}},
+        ) as stream:
+            message = stream.get_final_message()
+    except anthropic.AuthenticationError:
+        shape = "starts with sk-ant-" if key.startswith("sk-ant-") else "does not start with sk-ant-, so it is probably not a Claude API key"
+        sys.exit(f"Claude rejected ANTHROPIC_API_KEY. The saved value {shape}. "
+                 "Create a new key in the Claude Console (platform.claude.com) and save it again.")
+    except anthropic.APIStatusError as err:
+        sys.exit(f"Claude API error {err.status_code}: {err.message}")
     if message.stop_reason == "max_tokens":
         sys.exit("Claude ran out of room writing the script. Lower show.minutes in config.toml.")
     script = json.loads(next(block.text for block in message.content if block.type == "text"))
