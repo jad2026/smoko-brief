@@ -1,0 +1,95 @@
+# The Smoko Brief: settings.
+# Edit this file, commit it, and the next episode picks up the change.
+
+[show]
+name = "The Smoko Brief"
+listener = "JD"                 # the hosts greet you by name
+description = "A private daily briefing on NZ farming, tax and small business."
+topics = "New Zealand farming, tax and small business"
+audience = "an accountant who follows what matters to NZ farmers, tradies and small business owners"
+timezone = "Pacific/Auckland"
+minutes = 5                     # target length. 5 minutes is roughly 4,800 ElevenLabs characters a day, about 145,000 a month.
+stories = 5                     # main stories per episode
+lookback_hours = 26             # how far back to look for news each morning
+keep_episodes = 30              # older episodes drop off the feed
+feed_slug = ""                  # optional random folder name, e.g. "k3x9q7", to make the feed URL hard to guess
+base_url = ""                   # leave empty on GitHub Pages; set it only if you host the feed somewhere else
+
+# The two hosts. voice_id is an ElevenLabs voice ID. To use a different voice, open My Voices in
+# ElevenLabs, click the three dots on a voice and choose Copy voice ID. Running the workflow in
+# "voices" mode lists every voice on your account with its ID.
+[[hosts]]
+name = "Kate"
+voice_id = "BFd5oBc2DDna33pSi4Gf"   # ElevenLabs "Alicia - Polished Global Anchor"
+persona = "Curious and quick. Always wants to know what a story means in practice for someone running a farm or a small business."
+
+[[hosts]]
+name = "Tom"
+voice_id = "jSuBIjxMKhqIfb0wCK1F"   # ElevenLabs "Baxter - Dry Calm Aussie"
+persona = "Dry, numbers-first, allergic to spin. Asks who pays and what the catch is."
+
+[voice]
+model = "eleven_v4"             # ElevenLabs model. "eleven_v3" also does two-voice dialogue.
+
+[claude]
+model = "claude-sonnet-5-5"
+
+# Words that mark a story as on-topic. Used by feeds with filter = true.
+# Whole words (plurals included); end a word with * to match anything that starts with it.
+[filter]
+keywords = [
+  "tax", "taxation", "taxable", "taxpayer", "inland revenue", "ird", "gst", "fbt", "paye", "kiwisaver", "acc levy",
+  "farm*", "dairy", "fonterra", "milk", "lamb", "beef", "sheep", "wool", "rural",
+  "agricultur*", "horticultur*", "kiwifruit", "forestry", "federated farmers", "primary sector",
+  "small business", "sme", "tradie", "self-employed", "minimum wage", "employer",
+  "business confidence", "official cash rate", "ocr", "interest rate", "lending",
+]
+
+# ---------------------------------------------------------------- X (optional)
+# Needs the X_BEARER_TOKEN secret. Without it the show runs on the news feeds alone.
+[x]
+max_posts = 80            # hard cap on posts read per run. X bills about US$0.005 per post.
+keep = 30                 # best posts handed to Claude
+include_authors = false   # true = name the author of keyword-search posts; X bills about US$0.01 extra per author
+
+# Accounts you never want to miss (no @). Check these handles are the ones you want.
+accounts = ["FedFarmers", "DairyNZ", "Fonterra", "MPI_NZ"]
+
+# Keyword searches, in X search syntax. Replies, reposts and non-English posts are removed automatically.
+queries = [
+  '(Fonterra OR DairyNZ OR "Federated Farmers" OR ((farmers OR farming OR dairy OR "milk price" OR "lamb price" OR rural) ("New Zealand" OR NZ)))',
+  '(("Inland Revenue" OR IRD OR GST OR FBT OR "provisional tax" OR "tax changes" OR "tax bill" OR "tax policy") ("New Zealand" OR NZ))',
+  '(("small business" OR "small businesses" OR SMEs OR tradies OR "business confidence" OR "official cash rate" OR OCR) ("New Zealand" OR NZ))',
+]
+
+# ---------------------------------------------------------------- News feeds (free)
+# Any RSS or Atom feed works. filter = true keeps only items matching the keywords above.
+# These feeds are for personal listening. RNZ's terms in particular are personal use only,
+# so drop the RNZ feeds if you ever share this podcast with other people.
+
+[[feeds]]
+name = "RNZ Country"
+url = "https://www.rnz.co.nz/rss/country.xml"
+
+[[feeds]]
+name = "RNZ Business"
+url = "https://www.rnz.co.nz/rss/business.xml"
+filter = true
+
+[[feeds]]
+name = "Farmers Weekly"
+url = "https://www.farmersweekly.co.nz/feed/"
+
+[[feeds]]
+name = "Rural News"
+url = "https://www.ruralnewsgroup.co.nz/rural-news/feed?type=rss"
+
+[[feeds]]
+name = "interest.co.nz"
+url = "https://www.interest.co.nz/rss"
+filter = true
+
+[[feeds]]
+name = "the Beehive"
+url = "https://www.beehive.govt.nz/releases/feed"
+filter = true
