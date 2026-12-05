@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>The Smoko Brief</title>
+    <link>https://jad2026.github.io/smoko-brief/</link>
+    <atom:link href="https://jad2026.github.io/smoko-brief/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>A private daily briefing on NZ farming, tax and small business.</description>
+    <language>en-nz</language>
+    <itunes:author>The Smoko Brief</itunes:author>
+    <itunes:image href="https://jad2026.github.io/smoko-brief/cover.png"/>
+    <itunes:category text="News"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:block>Yes</itunes:block>
+    <item>
+      <title>Sun 6 Dec: Rate hike calls and a clam clampdown</title>
+      <description><![CDATA[<p>Bank economists want the Reserve Bank to lift the OCR to three percent before Christmas, and Biosecurity NZ has a new notice on the Waikato River over an invasive clam. Also: Dutch nitrogen lessons, a political opinion piece and an award-winning Otago dairy couple.</p><ul><li>Economists urge pre-Christmas OCR hike to three percent (<a href="https://www.interest.co.nz/economy/141321/hawkish-tidings-bank-economists-urge-rbnz-get-it-done-pre-christmas-ocr-hike-3">interest.co.nz</a>)</li><li>Biosecurity NZ issues Controlled Area Notice over invasive clams in the Waikato River (<a href="https://www.farmersweekly.co.nz/news/biosecurity-nz-clamps-down-on-clams/">Farmers Weekly</a>)</li><li>Dutch nitrogen crisis offers lessons for NZ agriculture (<a href="https://www.interest.co.nz/rural-news/141341/those-watching-dutch-nitrogen-crisis-say-we-need-retain-credible-pathway-towards">interest.co.nz</a>)</li><li>Farmers Weekly column on shifting political loyalties (<a href="https://www.farmersweekly.co.nz/opinion/now-entering-new-political-territory/">Farmers Weekly</a>)</li><li>Award-winning Otago dairy farmers on teamwork and technology (<a href="https://www.farmersweekly.co.nz/people/teamwork-behind-an-award-winning-otago-dairy-farm/">Farmers Weekly</a>)</li><li>Round-up: Bay of Plenty kiwifruit grower and national farrier finals (<a href="https://www.rnz.co.nz/news/country/3023126/country-life-grounded-from-aviation-to-a-bay-of-plenty-orchard">RNZ Country</a>, <a href="https://www.rnz.co.nz/news/country/3023127/country-life-sparks-fly-at-national-farrier-finals">RNZ Country</a>)</li></ul>]]></description>
+      <enclosure url="https://jad2026.github.io/smoko-brief/episodes/2026-12-06.mp3" length="2727027" type="audio/mpeg"/>
+      <guid isPermaLink="false">The Smoko Brief-2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 07:06:20 +1300</pubDate>
+      <itunes:duration>227</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Sat 5 Dec: Lamb Tariffs, Kaitāia Mill and Rosy Rabobank</title>
+      <description><![CDATA[<p>Rabobank's 2027 outlook is bright but cost pressure lingers, NZ lamb fights US tariffs, and Kaitāia's last timber mill closes amid a loan row. Plus bird flu vigilance, EPA eyeing inhibitor standards, and a quick round-up.</p><ul><li>Rabobank 2027 outlook: bright prices, rising costs (<a href="https://www.farmersweekly.co.nz/markets/rabobank-forecasts-strong-farm-prices-as-costs-threaten-margins/">Farmers Weekly</a>, <a href="https://www.ruralnewsgroup.co.nz/rural-news/rural-general-news/rabobank-2027-agribusiness-outlook-nz">Rural News</a>, <a href="https://www.interest.co.nz/rural-news/141334/rabobank-assesses-likely-pressures-supply-demand-and-weather-ahead-farming">interest.co.nz</a>)</li><li>NZ lamb tariff fight in the US (<a href="https://www.ruralnewsgroup.co.nz/rural-news/rural-general-news/nz-lamb-us-itc-hearing-no-remedy">Rural News</a>, <a href="https://www.farmersweekly.co.nz/politics/mcclay-plans-us-visit-to-press-nz-lamb-tariff-case/">Farmers Weekly</a>)</li><li>Kaitāia's last timber mill to close, loan row (<a href="https://www.farmersweekly.co.nz/news/fears-for-families-as-kaitaias-last-timber-mill-prepares-to-close/">Farmers Weekly</a>, <a href="https://www.rnz.co.nz/news/political/3007559/shane-jones-claims-he-supported-lending-30m-to-keep-kaitaia-timber-mills-afloat-but-was-outvoted">RNZ Business</a>)</li><li>Poultry industry alert over bird flu risk (<a href="https://www.rnz.co.nz/news/country/2987294/business-as-usual-but-poultry-industry-remains-alert-amid-heightened-bird-flu-risk">RNZ Country</a>)</li><li>EPA looks at standards for emissions inhibitor products (<a href="https://www.farmersweekly.co.nz/news/epa-looking-at-inhibitor-standards/">Farmers Weekly</a>)</li><li>Round-up: Synlait, tractor deliveries, business lending (<a href="https://www.farmersweekly.co.nz/news/dairy/synlait-chair-eyes-profit-recovery-as-operations-stabilise/">Farmers Weekly</a>, <a href="https://www.ruralnewsgroup.co.nz/rural-news/rural-machinery-products/nz-tractor-deliveries-september-2026-tama-south-island-north-island">Rural News</a>, <a href="https://www.interest.co.nz/business/141346/new-lending-rose-almost-14-141-billion-october-driven-near-2-billion-surge-business">interest.co.nz</a>)</li></ul>]]></description>
+      <enclosure url="https://jad2026.github.io/smoko-brief/episodes/2026-12-05.mp3" length="3079375" type="audio/mpeg"/>
+      <guid isPermaLink="false">The Smoko Brief-2026-12-05</guid>
+      <pubDate>Sat, 05 Dec 2026 07:36:54 +1300</pubDate>
+      <itunes:duration>257</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
