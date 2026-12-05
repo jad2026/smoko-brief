@@ -19,7 +19,7 @@ Everything you would want to change is in `config.toml`: show name, hosts and vo
 3. **Do a free test run.** Actions tab → Daily podcast → Run workflow → mode `dry-run`. This spends nothing. It publishes a short test tone and the log shows how many items each news feed returned.
 4. **Turn on Pages.** Settings → Pages → Deploy from a branch → `gh-pages`, folder `/ (root)`.
 5. **Follow the feed.** Open `https://<your-username>.github.io/<repo-name>/`, copy the feed address and add it in your podcast app with "Follow a show by URL".
-6. **Make a real episode.** Run workflow again with mode `full`. From then on it runs by itself every morning around 6:15am NZ time (5:15am in winter).
+6. **Make a real episode.** Run workflow again with mode `full`. From then on it runs by itself every morning, normally by 6am NZ time. GitHub's timer is best-effort, so the workflow has four time slots between 5:37 and 7:07am (an hour earlier in winter) and the first one to run makes the episode.
 
 `script-only` mode writes and prints the script in the Actions log without using any ElevenLabs characters. Handy while you tune the hosts and topics. `voices` mode lists every voice on your ElevenLabs account with its ID.
 

@@ -660,6 +660,11 @@ def main() -> None:
     state = load_json(out / "state.json", {"seen": {}})
 
     log(f"{show['name']}, {now.strftime('%A %d %B %Y %H:%M %Z')}")
+    # The schedule has several time slots in case GitHub skips one. Only the first makes the episode.
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not (args.dry_run or args.script_only):
+        if any(ep["file"] == f"{today}.mp3" for ep in load_json(out / "episodes.json", [])):
+            log("Today's episode is already published. Nothing to do.")
+            return
     # Check the keys before anything that costs money.
     needed = [] if args.dry_run else ["ANTHROPIC_API_KEY"] if args.script_only else ["ANTHROPIC_API_KEY", "ELEVENLABS_API_KEY"]
     missing = [key for key in needed if not os.environ.get(key, "").strip()]
@@ -695,6 +700,9 @@ def main() -> None:
             parts = synthesize(cfg, script["lines"], Path(tmp))
         log("Mixing and publishing")
         publish(cfg, out, parts, script, items, now, test=args.dry_run)
+    if os.environ.get("GITHUB_OUTPUT"):  # tells the workflow there is something new to publish
+        with open(os.environ["GITHUB_OUTPUT"], "a") as handle:
+            handle.write("published=true\n")
 
     if not args.dry_run:
         cutoff = (now - dt.timedelta(days=21)).strftime("%Y-%m-%d")

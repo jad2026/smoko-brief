@@ -2,9 +2,11 @@ name: Daily podcast
 
 on:
   schedule:
-    # GitHub schedules run on UTC. 17:17 UTC is 6:17am in the NZ summer and 5:17am in winter,
-    # so the episode is waiting before 7am all year. Runs can start a few minutes late.
-    - cron: "17 17 * * *"
+    # GitHub schedules run on UTC and are best-effort: a slot can start late or be skipped.
+    # So there are four slots: 5:37, 6:07, 6:37 and 7:07am in the NZ summer, an hour earlier in winter.
+    # The first one to run makes the episode. The rest see it is done and stop.
+    - cron: "37 16,17 * * *"
+    - cron: "7 17,18 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -43,6 +45,7 @@ jobs:
           fi
 
       - name: Make the episode
+        id: make
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -59,7 +62,7 @@ jobs:
 
       # Pushed as a single fresh commit each day, so old audio never piles up in the repo history.
       - name: Publish
-        if: ${{ inputs.mode != 'script-only' && inputs.mode != 'voices' }}
+        if: ${{ steps.make.outputs.published == 'true' }}
         env:
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
